@@ -60,4 +60,4 @@ The separate Edge walkthrough in frontend/browser.mjs captures demo screenshots 
 
 ## Assessment and disclosure
 
-Codex assisted with planning, implementation, tests, debugging and documentation. The [Code0 log](docs/code0-experience.md) contains five planned exercises. No Code0 suggestions or independent developer contributions are claimed. Complete the exercises, record what was accepted or rejected and separately review [assessment evidence](docs/assessment-checklist.md). See [limitations](docs/known-limitations.md) for future improvements including transactions and scalable reporting. License choice and public release await approval.
+Codex assisted with planning, implementation, tests, debugging and documentation. The [Code0 log](docs/code0-experience.md) records five reviews using the Code0 repository index and Codex verification. No Code0 chat suggestions or independent developer contributions are claimed. See the [assessment evidence](docs/assessment-checklist.md). See [limitations](docs/known-limitations.md) for future improvements including transactions and scalable reporting. License choice and public release await approval.

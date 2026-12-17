@@ -1,79 +1,45 @@
 ﻿# Code0 activity log
 
-All activities pending. Prompts are proposals only. Open the listed files in VS Code and use the extension after setup. Independently verify each recommendation before accepting it. Record results only after performing the work.
+Code0 2.3.4 indexed BugTrack at commit `c369dd8` using the installed extension's local indexer. Its catalog contained 52 files, 47 symbols and 116 dependency edges. Codex queried the symbol catalog and checked the implementation and tests. Code0 chat was unavailable, so the questions below are review questions. No prompts were submitted to Code0 chat and no AI suggestions are attributed to it.
 
-## Architecture — pending
+All six backend tests passed against `bugtrack_test` with additional assertions applied in memory. All eight frontend tests passed with `npm.cmd run test:frontend`. The extra assertions and browser check described below were one-time checks. The application and committed tests are unchanged.
 
-- Files — docs/architecture.md and all three package.json files
-- Proposed prompt — Where should project membership be checked for issue creation and dashboard counts? Identify a missing boundary and propose a denial test.
-- Independent check — Trace both paths against the plan and run npm.cmd pkg get name --workspaces.
+## 1. Architecture and project membership
 
-- Development problem — pending
-- Actual Code0 prompt — pending
-- Suggestion summary — pending
-- Changes accepted or rejected — pending
-- Independent verification performed — pending
-- Actual test results — pending
-- Final outcome — pending
-- Lessons learned — pending
+**Can an outsider create a bug or see counts by supplying a project ID?**
 
-## React form — pending
+The index located `create`, `access` and `query` in [tracker.js](../backend/src/services/tracker.js) and `stats` in [reports.js](../backend/src/services/reports.js). Both paths use the same project scope. A nonmember received HTTP 404 when creating an issue. After two successful member reports, the nonmember's filtered dashboard returned zero projects and zero issues.
 
-- Files — frontend/src/features/issues
-- Proposed prompt — Review the report form for duplicate submissions and inaccessible validation errors.
-- Independent check — Try two rapid submissions and keyboard-only error recovery.
+Keep the shared scope. Checking the project picker alone would leave direct API requests unchecked.
 
-- Development problem — pending
-- Actual Code0 prompt — pending
-- Suggestion summary — pending
-- Changes accepted or rejected — pending
-- Independent verification performed — pending
-- Actual test results — pending
-- Final outcome — pending
-- Lessons learned — pending
+## 2. React report form
 
-## API validation — pending
+**Can a rapid second submission slip through, and can keyboard users correct invalid fields?**
 
-- Files — backend/src/validators and middleware
-- Proposed prompt — Can registration accept an admin role or leak internal errors? Suggest a regression test.
-- Independent check — Run Supertest against invalid input and inspect the response and saved role.
+[Report](../frontend/src/features/issues/Report.jsx) uses the shared [Form and Field components](../frontend/src/components/common.jsx). Two submit events triggered one action. The test also found the API failure text, which the component renders as an alert.
 
-- Development problem — pending
-- Actual Code0 prompt — pending
-- Suggestion summary — pending
-- Changes accepted or rejected — pending
-- Independent verification performed — pending
-- Actual test results — pending
-- Final outcome — pending
-- Lessons learned — pending
+In headless Edge with a mock tester and one project, pressing Enter on the empty form focused Project. After selecting a project and tabbing to Bug title, Enter kept focus on the empty title. Typing a title and pressing Tab reached Severity. Keep the synchronous lock and native validation. Screen reader announcements were not tested.
 
-## MongoDB design — pending
+## 3. Registration validation
 
-- Files — backend/src/models and services
-- Proposed prompt — Review concurrent issue numbering and activity consistency on standalone MongoDB.
-- Independent check — Submit concurrent test reports and compare keys and history.
+**Can registration grant Admin rights or expose internal error details?**
 
-- Development problem — pending
-- Actual Code0 prompt — pending
-- Suggestion summary — pending
-- Changes accepted or rejected — pending
-- Independent verification performed — pending
-- Actual test results — pending
-- Final outcome — pending
-- Lessons learned — pending
+The index located authentication middleware, but the role restriction is in the [registration schema](../backend/src/validators/index.js). Four Admin requests returned HTTP 400 and created no accounts. Responses contained only `success` and `message`, with no stack, password hash or dependency path markers. Subsequent valid registrations saved the requested Tester or Developer role.
 
-## Coverage — pending
+Keep validation at registration. Checking the stored role alongside the response catches accidental writes on rejected requests.
 
-- Files — backend/tests/api.test.js
-- Proposed prompt — Which reopening rule lacks a negative test? Suggest the smallest useful assertion.
-- Independent check — Run the targeted test and verify unchanged status after rejection.
+## 4. MongoDB numbering and history
 
-- Development problem — pending
-- Actual Code0 prompt — pending
-- Suggestion summary — pending
-- Changes accepted or rejected — pending
-- Independent verification performed — pending
-- Actual test results — pending
-- Final outcome — pending
-- Lessons learned — pending
-  Installation verified via VS Code CLI as frigga.code0@2.3.4. Activation and sign-in unverified.
+**Do simultaneous reports receive distinct codes and matching activity?**
+
+The indexed `create` and `record` functions separate counter allocation from issue and activity writes. Two concurrent requests returned HTTP 201 with distinct codes. Each issue had exactly one matching `Reported issue` activity.
+
+Keep the atomic counter increment. The successful run provides no guarantee of gapless numbering or rollback if the activity write fails.
+
+## 5. Reopening coverage
+
+**What happens when a tester gives a whitespace-only reason?**
+
+The [existing API suite](../backend/tests/api.test.js) checks a missing reason and a developer attempting verification. The indexed `transition` function validates the trimmed reason before changing status. In both verification cycles, three spaces returned HTTP 400. The stored status remained `Ready for Testing` and the activity count stayed unchanged.
+
+A useful permanent regression test would assert both stored values after rejection. Checking only the HTTP status could miss a partial update.

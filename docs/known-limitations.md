@@ -6,4 +6,4 @@
 - Logout clears the current cookie. A copied signed token remains usable until expiration or password rotation. Rate limits use process memory.
 - Only Archived hides projects. Completed and On Hold are descriptive. A project cannot remove a developer still assigned to an unarchived issue.
 - Optional board, overdue flags, duplicate suggestions, keyboard quick search and checklist deferred. No external evidence uploads. Browser checks cover selected desktop workflows and a mobile width, not every device or accessibility combination.
-- Independent review, Code0 sessions, GitHub Actions execution, license decision and public publishing remain pending.
+- Independent review, Code0 chat sessions, GitHub Actions execution, license decision and public publishing remain pending.
