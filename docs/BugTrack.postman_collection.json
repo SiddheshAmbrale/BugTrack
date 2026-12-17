@@ -1,0 +1,554 @@
+{
+  "info": {
+    "name": "BugTrack",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "base",
+      "value": "http://localhost:5000/api/v1"
+    },
+    {
+      "key": "email",
+      "value": "admin@example.test"
+    }
+  ],
+  "item": [
+    {
+      "name": "GET health",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/health",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST auth/register",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/register",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Example\",\"email\":\"sample@example.test\",\"password\":\"{{password}}\",\"role\":\"Tester\"}"
+        }
+      }
+    },
+    {
+      "name": "POST auth/login",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/login",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"email\":\"{{email}}\",\"password\":\"{{password}}\"}"
+        }
+      }
+    },
+    {
+      "name": "POST auth/logout",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/auth/logout",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET auth/me",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/auth/me",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH auth/password",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/auth/password",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"current\":\"{{password}}\",\"password\":\"{{newPassword}}\"}"
+        }
+      }
+    },
+    {
+      "name": "GET users",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/users",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET users/{{user}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/users/{{user}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH users/me",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/users/me",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Alex\"}"
+        }
+      }
+    },
+    {
+      "name": "GET projects",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/projects",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST projects",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/projects",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"name\":\"Example\",\"key\":\"EX\",\"members\":[]}"
+        }
+      }
+    },
+    {
+      "name": "GET projects/{{project}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/projects/{{project}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH projects/{{project}}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/projects/{{project}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"description\":\"Example\"}"
+        }
+      }
+    },
+    {
+      "name": "PATCH projects/{{project}}/members",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/projects/{{project}}/members",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"members\":[\"{{user}}\"]}"
+        }
+      }
+    },
+    {
+      "name": "PATCH projects/{{project}}/archive",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/projects/{{project}}/archive",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET issues",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/issues",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST issues",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/issues",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"project\":\"{{project}}\",\"title\":\"Search opens wrong record\",\"module\":\"Search\",\"description\":\"Wrong page\",\"steps\":\"Select second result\",\"expected\":\"Second\",\"actual\":\"First\",\"severity\":\"Major\",\"priority\":\"High\",\"environment\":\"Test\",\"device\":\"Edge\",\"evidence\":\"\"}"
+        }
+      }
+    },
+    {
+      "name": "GET issues/{{issue}}",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/issues/{{issue}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "PATCH issues/{{issue}}",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/issues/{{issue}}",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"priority\":\"Low\"}"
+        }
+      }
+    },
+    {
+      "name": "PATCH issues/{{issue}}/status",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/issues/{{issue}}/status",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"status\":\"Resolved\",\"resolution\":\"Updated lookup\"}"
+        }
+      }
+    },
+    {
+      "name": "PATCH issues/{{issue}}/assign",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/issues/{{issue}}/assign",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"assignee\":\"{{user}}\"}"
+        }
+      }
+    },
+    {
+      "name": "PATCH issues/{{issue}}/archive",
+      "request": {
+        "method": "PATCH",
+        "url": "{{base}}/issues/{{issue}}/archive",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{}"
+        }
+      }
+    },
+    {
+      "name": "GET issues/{{issue}}/comments",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/issues/{{issue}}/comments",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "POST issues/{{issue}}/comments",
+      "request": {
+        "method": "POST",
+        "url": "{{base}}/issues/{{issue}}/comments",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\"message\":\"Verified\"}"
+        }
+      }
+    },
+    {
+      "name": "GET issues/{{issue}}/activity",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/issues/{{issue}}/activity",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET dashboard/stats",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/dashboard/stats",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET reports/issues",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/reports/issues",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    },
+    {
+      "name": "GET reports/export",
+      "request": {
+        "method": "GET",
+        "url": "{{base}}/reports/export",
+        "header": [
+          {
+            "key": "Origin",
+            "value": "http://localhost:5173"
+          },
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ]
+      }
+    }
+  ]
+}

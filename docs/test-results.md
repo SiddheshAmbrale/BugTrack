@@ -1,0 +1,11 @@
+﻿# Local verification · 17 December 2026
+
+- Node 22.23.1, Windows PowerShell, MongoDB Community 8.0.3, Mongoose 9.13.6. See environment-setup.md for initial inventory.
+- Supertest and Node ran against bugtrack_test. Five initial API groups passed. A later browser failure revealed a missing detail response check. Mongoose document populate returned a promise, so a second chained populate failed. A single populate array and regression assertion fixed it.
+- Vitest initially passed seven of eight checks. The filter fixture omitted members. With representative data all eight passed.
+- Vite initially reported a 782 KB minified chunk. Lazy loading dashboard and report code split the build into approximately 349 and 433 KB chunks. Windows sandbox denied esbuild path access, so build and browser checks used approved host execution.
+- Playwright drove installed Edge against the local fictional demo. After correcting form locators and waiting for responsive chart resize, the three-role exercise completed across resumed runs. Admin created QA9337746 and selected two members. Tester reported, admin assigned, developer started, resolved and requested verification. Tester reopened. Developer repeated the fix and tester closed. Admin archived both resources. Browser checked reports at 390px and captured eight app views. Screenshot 09 displays actual read-only mongosh output rendered in a browser.
+- Independent mongosh read confirmed Closed, archived true, Archived project, 11 activity entries and 21 active issues. Physical totals including the QA archive were 5 users, 4 projects, 22 issues, 21 comments, 113 activities and 4 counters. Shell log writes were restricted in the sandbox but reads succeeded.
+- npm audit initially identified the MongoDB driver through Mongoose 8. Upgrading to Mongoose 9 and regenerating the lockfile with npm 11 resolved both findings. ESLint 9 has a maintenance warning.
+- Human manual review, remote CI, deliberate database outage and full browser matrix remain unverified. No coverage percentage claimed.
+- Final run passed 6/6 API groups including session, origin and password checks, 8/8 frontend tests, ESLint, production build, Edge screenshot walkthrough and npm audit (zero reported vulnerabilities). A fresh temporary workspace installed 517 packages and generated local configuration with npm run setup.
